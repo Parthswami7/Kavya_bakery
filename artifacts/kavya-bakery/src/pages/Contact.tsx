@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface FormData {
   name: string;
@@ -14,6 +15,7 @@ interface FormErrors {
 }
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     phone: "",
@@ -26,13 +28,13 @@ export default function Contact() {
 
   function validate(): boolean {
     const newErrors: FormErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required.";
+    if (!formData.name.trim()) newErrors.name = t("err_name");
     if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required.";
+      newErrors.phone = t("err_phone_req");
     } else if (!/^[6-9]\d{9}$/.test(formData.phone.trim())) {
-      newErrors.phone = "Please enter a valid 10-digit Indian mobile number.";
+      newErrors.phone = t("err_phone_invalid");
     }
-    if (!formData.orderDetails.trim()) newErrors.orderDetails = "Please describe your order or requirements.";
+    if (!formData.orderDetails.trim()) newErrors.orderDetails = t("err_order");
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   }
@@ -63,14 +65,13 @@ export default function Contact() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold text-stone-900 mb-3">Thank You!</h2>
+          <h2 className="text-2xl font-bold text-stone-900 mb-3">{t("success_title")}</h2>
           <p className="text-stone-600 leading-relaxed mb-2">
-            We have received your inquiry and will call you at{" "}
-            <span className="font-semibold text-amber-700">9509055930</span> shortly.
+            {t("success_msg")}{" "}
+            <span className="font-semibold text-amber-700">9509055930</span>{" "}
+            {t("success_msg2")}
           </p>
-          <p className="text-stone-500 text-sm mb-8">
-            Our team will get in touch with you regarding your order details and pricing.
-          </p>
+          <p className="text-stone-500 text-sm mb-8">{t("success_detail")}</p>
           <button
             onClick={() => {
               setSubmitted(false);
@@ -78,7 +79,7 @@ export default function Contact() {
             }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-stone-900 font-semibold hover:bg-amber-400 transition-colors"
           >
-            Submit Another Inquiry
+            {t("success_btn")}
           </button>
         </div>
       </div>
@@ -89,10 +90,8 @@ export default function Contact() {
     <div className="min-h-screen bg-stone-50">
       <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-b border-amber-100 py-12 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl font-bold text-stone-900 mb-3">Contact & Order Inquiry</h1>
-          <p className="text-stone-600 text-lg max-w-xl mx-auto">
-            Whether you're a home customer or a business buyer, fill in the form below and we'll get back to you promptly.
-          </p>
+          <h1 className="text-4xl font-bold text-stone-900 mb-3">{t("contact_title")}</h1>
+          <p className="text-stone-600 text-lg max-w-xl mx-auto">{t("contact_sub")}</p>
         </div>
       </div>
 
@@ -100,7 +99,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-2 space-y-5">
             <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
-              <h2 className="font-bold text-stone-900 mb-5 text-lg">Reach Us Directly</h2>
+              <h2 className="font-bold text-stone-900 mb-5 text-lg">{t("contact_reach_title")}</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 shrink-0 mt-0.5">
@@ -109,7 +108,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-xs text-stone-400 font-medium uppercase tracking-wide mb-0.5">Phone</div>
+                    <div className="text-xs text-stone-400 font-medium uppercase tracking-wide mb-0.5">{t("contact_phone_label")}</div>
                     <a href="tel:9509055930" className="text-amber-700 font-semibold text-lg hover:text-amber-600 transition-colors">
                       9509055930
                     </a>
@@ -123,7 +122,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-xs text-stone-400 font-medium uppercase tracking-wide mb-0.5">Address</div>
+                    <div className="text-xs text-stone-400 font-medium uppercase tracking-wide mb-0.5">{t("contact_addr_label")}</div>
                     <p className="text-stone-700 text-sm leading-relaxed">
                       Gopinath mandir ke piche, ward No. 38, bhojlai bass, Sujangarh, Churu (Raj.) - 331507
                     </p>
@@ -137,15 +136,13 @@ export default function Contact() {
                 <svg className="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                 </svg>
-                <span className="font-semibold text-amber-800 text-sm">For B2B / Wholesale</span>
+                <span className="font-semibold text-amber-800 text-sm">{t("contact_b2b_title")}</span>
               </div>
-              <p className="text-amber-700 text-xs leading-relaxed">
-                Mention your business name and estimated monthly requirements in the form. We'll prepare a customized quote for you.
-              </p>
+              <p className="text-amber-700 text-xs leading-relaxed">{t("contact_b2b_hint")}</p>
             </div>
 
             <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5">
-              <h3 className="font-semibold text-stone-900 text-sm mb-3">Our Certifications</h3>
+              <h3 className="font-semibold text-stone-900 text-sm mb-3">{t("contact_cert_title")}</h3>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between items-center py-1.5 border-b border-stone-50">
                   <span className="text-stone-400 font-medium">UDYAM</span>
@@ -165,11 +162,11 @@ export default function Contact() {
 
           <div className="lg:col-span-3">
             <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 sm:p-8">
-              <h2 className="font-bold text-stone-900 text-xl mb-6">Send an Inquiry</h2>
+              <h2 className="font-bold text-stone-900 text-xl mb-6">{t("contact_form_title")}</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-stone-700 mb-1.5">
-                    Full Name <span className="text-red-500">*</span>
+                    {t("field_name")} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="name"
@@ -177,7 +174,7 @@ export default function Contact() {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Your full name"
+                    placeholder={t("field_name_ph")}
                     className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors placeholder:text-stone-400 ${
                       errors.name
                         ? "border-red-300 bg-red-50 focus:border-red-400 focus:ring-2 focus:ring-red-100"
@@ -189,7 +186,7 @@ export default function Contact() {
 
                 <div>
                   <label htmlFor="phone" className="block text-sm font-medium text-stone-700 mb-1.5">
-                    Phone Number <span className="text-red-500">*</span>
+                    {t("field_phone")} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="phone"
@@ -197,7 +194,7 @@ export default function Contact() {
                     type="tel"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="10-digit mobile number"
+                    placeholder={t("field_phone_ph")}
                     className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors placeholder:text-stone-400 ${
                       errors.phone
                         ? "border-red-300 bg-red-50 focus:border-red-400 focus:ring-2 focus:ring-red-100"
@@ -209,7 +206,7 @@ export default function Contact() {
 
                 <div>
                   <label htmlFor="business" className="block text-sm font-medium text-stone-700 mb-1.5">
-                    Business Name <span className="text-stone-400 font-normal">(Optional — for wholesale)</span>
+                    {t("field_business")} <span className="text-stone-400 font-normal">{t("field_business_hint")}</span>
                   </label>
                   <input
                     id="business"
@@ -217,14 +214,14 @@ export default function Contact() {
                     type="text"
                     value={formData.business}
                     onChange={handleChange}
-                    placeholder="Restaurant, hotel, shop name..."
+                    placeholder={t("field_business_ph")}
                     className="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50 text-sm outline-none transition-colors placeholder:text-stone-400 focus:border-amber-400 focus:bg-white focus:ring-2 focus:ring-amber-100"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="orderDetails" className="block text-sm font-medium text-stone-700 mb-1.5">
-                    Order Details / Quantities <span className="text-red-500">*</span>
+                    {t("field_order")} <span className="text-red-500">*</span>
                   </label>
                   <textarea
                     id="orderDetails"
@@ -232,7 +229,7 @@ export default function Contact() {
                     rows={5}
                     value={formData.orderDetails}
                     onChange={handleChange}
-                    placeholder="E.g. 50 burger buns (6 pc), 30 pizza bases (10 inch), 20 pav packs daily..."
+                    placeholder={t("field_order_ph")}
                     className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors placeholder:text-stone-400 resize-none ${
                       errors.orderDetails
                         ? "border-red-300 bg-red-50 focus:border-red-400 focus:ring-2 focus:ring-red-100"
@@ -253,11 +250,11 @@ export default function Contact() {
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                       </svg>
-                      Sending...
+                      {t("btn_submitting")}
                     </>
                   ) : (
                     <>
-                      Submit Inquiry
+                      {t("btn_submit")}
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                       </svg>
@@ -266,7 +263,7 @@ export default function Contact() {
                 </button>
 
                 <p className="text-center text-xs text-stone-400">
-                  We'll call you back at <strong className="text-stone-600">9509055930</strong> within a few hours.
+                  {t("form_footer")} <strong className="text-stone-600">9509055930</strong> {t("form_footer2")}
                 </p>
               </form>
             </div>

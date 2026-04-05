@@ -1,66 +1,69 @@
 import { Link } from "wouter";
-
-const features = [
-  {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v1m0 16v1M4.22 4.22l.71.71m13.14 13.14l.71.71M1 12h2m18 0h2M4.22 19.78l.71-.71M18.36 5.64l.71-.71" />
-      </svg>
-    ),
-    title: "Freshly Baked Daily",
-    description: "Every product is baked fresh each morning using traditional recipes and premium ingredients.",
-  },
-  {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-      </svg>
-    ),
-    title: "FSSAI Certified",
-    description: "State Licensed under FSSAI (12225028000768), ensuring the highest food safety standards.",
-  },
-  {
-    icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
-    title: "Wholesale Friendly",
-    description: "Special wholesale pricing available for restaurants, hotels, and bulk buyers. Contact us today.",
-  },
-];
-
-const categories = [
-  {
-    title: "Premium Pizza Bases",
-    description: "Perfectly thin or thick crusts, available in 7\" to 12\" sizes for every pizza need.",
-    badge: "7\" – 12\"",
-    emoji: "🍕",
-    gradient: "from-orange-50 to-red-50",
-    border: "border-orange-200",
-    badgeColor: "bg-orange-100 text-orange-700",
-  },
-  {
-    title: "Fresh Burger Buns",
-    description: "Soft, airy buns in 4-piece and 6-piece packs — ideal for quick service restaurants and street food vendors.",
-    badge: "4 & 6 Piece Packs",
-    emoji: "🍔",
-    gradient: "from-amber-50 to-yellow-50",
-    border: "border-amber-200",
-    badgeColor: "bg-amber-100 text-amber-700",
-  },
-  {
-    title: "Sandwich Breads",
-    description: "Square loaves in 4×4 and 5×5 sizes for sandwiches, toast, and cafe applications.",
-    badge: "4×4 & 5×5",
-    emoji: "🍞",
-    gradient: "from-yellow-50 to-amber-50",
-    border: "border-yellow-200",
-    badgeColor: "bg-yellow-100 text-yellow-700",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
+
+  const features = [
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3v1m0 16v1M4.22 4.22l.71.71m13.14 13.14l.71.71M1 12h2m18 0h2M4.22 19.78l.71-.71M18.36 5.64l.71-.71" />
+        </svg>
+      ),
+      title: t("feat1_title"),
+      description: t("feat1_desc"),
+    },
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
+      title: t("feat2_title"),
+      description: t("feat2_desc"),
+    },
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
+      title: t("feat3_title"),
+      description: t("feat3_desc"),
+    },
+  ];
+
+  const categories = [
+    {
+      title: t("cat1_title"),
+      description: t("cat1_desc"),
+      badge: t("cat1_badge"),
+      emoji: "🍕",
+      gradient: "from-orange-50 to-red-50",
+      border: "border-orange-200",
+      badgeColor: "bg-orange-100 text-orange-700",
+    },
+    {
+      title: t("cat2_title"),
+      description: t("cat2_desc"),
+      badge: t("cat2_badge"),
+      emoji: "🍔",
+      gradient: "from-amber-50 to-yellow-50",
+      border: "border-amber-200",
+      badgeColor: "bg-amber-100 text-amber-700",
+    },
+    {
+      title: t("cat3_title"),
+      description: t("cat3_desc"),
+      badge: t("cat3_badge"),
+      emoji: "🍞",
+      gradient: "from-yellow-50 to-amber-50",
+      border: "border-yellow-200",
+      badgeColor: "bg-yellow-100 text-yellow-700",
+    },
+  ];
+
   return (
     <div>
       <section className="relative bg-gradient-to-br from-amber-50 via-orange-50 to-stone-50 py-20 px-4 overflow-hidden">
@@ -74,21 +77,21 @@ export default function Home() {
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 text-xs font-medium px-3 py-1.5 rounded-full mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-            Serving Sujangarh since years
+            {t("hero_badge")}
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 leading-tight mb-6">
-            Freshly Baked Every Day
-            <span className="block text-amber-600">Wholesale & Retail</span>
+            {t("hero_h1a")}
+            <span className="block text-amber-600">{t("hero_h1b")}</span>
           </h1>
           <p className="text-lg sm:text-xl text-stone-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Proudly serving Sujangarh with premium quality breads, buns, and pizza bases. From your neighbourhood kitchen to your plate — fresh, every morning.
+            {t("hero_sub")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/menu"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amber-500 text-stone-900 font-semibold text-base hover:bg-amber-400 active:bg-amber-600 transition-all shadow-lg hover:shadow-amber-200 hover:-translate-y-0.5"
             >
-              View Full Menu
+              {t("hero_btn_menu")}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -97,7 +100,7 @@ export default function Home() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-stone-800 font-semibold text-base border border-stone-200 hover:bg-stone-50 hover:border-amber-300 transition-all shadow-sm hover:-translate-y-0.5"
             >
-              Order Inquiry
+              {t("hero_btn_order")}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
@@ -125,10 +128,8 @@ export default function Home() {
       <section className="py-16 bg-stone-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-stone-900 mb-3">Our Featured Categories</h2>
-            <p className="text-stone-500 max-w-lg mx-auto">
-              From fluffy buns to crispy pizza bases — find the perfect baked goods for your needs.
-            </p>
+            <h2 className="text-3xl font-bold text-stone-900 mb-3">{t("categories_title")}</h2>
+            <p className="text-stone-500 max-w-lg mx-auto">{t("categories_sub")}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((cat, i) => (
@@ -146,7 +147,7 @@ export default function Home() {
                   href="/menu"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 hover:text-amber-600 group-hover:gap-2.5 transition-all"
                 >
-                  See pricing
+                  {t("cat_see_pricing")}
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                   </svg>
@@ -159,15 +160,13 @@ export default function Home() {
 
       <section className="py-16 bg-amber-500">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-stone-900 mb-3">Looking for Bulk Orders?</h2>
-          <p className="text-stone-800 mb-8 text-lg">
-            We offer special wholesale pricing for restaurants, hotels, canteens, and bulk buyers. Get in touch and we'll work out the best deal for you.
-          </p>
+          <h2 className="text-3xl font-bold text-stone-900 mb-3">{t("bulk_title")}</h2>
+          <p className="text-stone-800 mb-8 text-lg">{t("bulk_sub")}</p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-stone-900 text-white font-semibold text-base hover:bg-stone-800 transition-all shadow-lg hover:-translate-y-0.5"
           >
-            Request Bulk Quote
+            {t("bulk_btn")}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -177,7 +176,7 @@ export default function Home() {
 
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-stone-900 mb-8 text-center">Find Us</h2>
+          <h2 className="text-2xl font-bold text-stone-900 mb-8 text-center">{t("find_title")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-5">
               <div className="flex items-start gap-4 p-4 rounded-xl bg-stone-50">
@@ -188,7 +187,7 @@ export default function Home() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-semibold text-stone-900 text-sm mb-1">Our Address</div>
+                  <div className="font-semibold text-stone-900 text-sm mb-1">{t("find_address_label")}</div>
                   <div className="text-stone-600 text-sm">Gopinath mandir ke piche, ward No. 38, bhojlai bass, Sujangarh, Churu (Raj.) - 331507</div>
                 </div>
               </div>
@@ -199,12 +198,12 @@ export default function Home() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-semibold text-stone-900 text-sm mb-1">Call Us</div>
+                  <div className="font-semibold text-stone-900 text-sm mb-1">{t("find_call_label")}</div>
                   <a href="tel:9509055930" className="text-amber-600 font-medium hover:text-amber-700 transition-colors">9509055930</a>
                 </div>
               </div>
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-100">
-                <div className="font-semibold text-stone-900 text-sm mb-3">Certifications</div>
+                <div className="font-semibold text-stone-900 text-sm mb-3">{t("find_cert_label")}</div>
                 <div className="space-y-2 text-xs text-stone-600">
                   <div className="flex justify-between">
                     <span className="text-stone-500">UDYAM:</span>

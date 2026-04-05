@@ -1,6 +1,9 @@
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-stone-900 text-stone-300 mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -16,12 +19,12 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-stone-400 text-sm leading-relaxed">
-              Freshly baked every day. Premium quality breads, buns, and pizza bases for retail and wholesale customers in Sujangarh.
+              {t("footer_tagline")}
             </p>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Address & Contact</h3>
+            <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">{t("footer_address_title")}</h3>
             <div className="space-y-2 text-sm text-stone-400">
               <div className="flex items-start gap-2">
                 <svg className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -40,7 +43,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Registrations</h3>
+            <h3 className="text-white font-semibold mb-3 text-sm uppercase tracking-wide">{t("footer_reg_title")}</h3>
             <div className="space-y-2 text-xs text-stone-400">
               <div className="bg-stone-800 rounded-lg p-3 space-y-2">
                 <div>
@@ -61,11 +64,11 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-stone-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-          <p>© 2025 Kavya Bakery. All rights reserved.</p>
+          <p>{t("footer_rights")}</p>
           <div className="flex gap-4">
-            <Link href="/" className="hover:text-amber-400 transition-colors">Home</Link>
-            <Link href="/menu" className="hover:text-amber-400 transition-colors">Menu</Link>
-            <Link href="/contact" className="hover:text-amber-400 transition-colors">Contact</Link>
+            <Link href="/" className="hover:text-amber-400 transition-colors">{t("nav_home")}</Link>
+            <Link href="/menu" className="hover:text-amber-400 transition-colors">{t("nav_menu")}</Link>
+            <Link href="/contact" className="hover:text-amber-400 transition-colors">{t("nav_contact")}</Link>
           </div>
         </div>
       </div>

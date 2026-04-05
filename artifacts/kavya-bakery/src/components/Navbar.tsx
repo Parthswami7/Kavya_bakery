@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Navbar() {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
 
   const links = [
-    { href: "/", label: "Home" },
-    { href: "/menu", label: "Menu" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: t("nav_home") },
+    { href: "/menu", label: t("nav_menu") },
+    { href: "/contact", label: t("nav_contact") },
   ];
 
   return (
@@ -41,12 +43,20 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={() => setLang(lang === "en" ? "hi" : "en")}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-stone-700 text-xs font-semibold hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition-all"
+              title={lang === "en" ? "Switch to Hindi" : "अंग्रेज़ी में बदलें"}
+            >
+              <span className="text-base leading-none">{lang === "en" ? "🇮🇳" : "🇬🇧"}</span>
+              {lang === "en" ? "हिंदी" : "English"}
+            </button>
             <Link
               href="/contact"
               className="inline-flex items-center px-4 py-2 rounded-lg bg-amber-500 text-stone-900 text-sm font-semibold hover:bg-amber-400 active:bg-amber-600 transition-colors shadow-sm"
             >
-              Order Inquiry
+              {t("nav_order")}
             </Link>
           </div>
 
@@ -81,13 +91,20 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2 border-t border-amber-100">
+            <div className="pt-2 border-t border-amber-100 space-y-2">
+              <button
+                onClick={() => { setLang(lang === "en" ? "hi" : "en"); setMobileOpen(false); }}
+                className="flex w-full items-center justify-center gap-2 px-4 py-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-700 text-sm font-semibold hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition-all"
+              >
+                <span>{lang === "en" ? "🇮🇳" : "🇬🇧"}</span>
+                {lang === "en" ? "हिंदी में देखें" : "View in English"}
+              </button>
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center px-4 py-2 rounded-lg bg-amber-500 text-stone-900 text-sm font-semibold hover:bg-amber-400 transition-colors"
               >
-                Order Inquiry
+                {t("nav_order")}
               </Link>
             </div>
           </div>
