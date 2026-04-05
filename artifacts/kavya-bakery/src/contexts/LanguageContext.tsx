@@ -128,6 +128,8 @@ export const translations = {
     cert_udyam_label: "Udyam MSME Registration",
     cert_udyam_num: "UDYAM-RJ-11-0002141",
     cert_udyam_desc: "Registered under the Ministry of MSME, Government of India — validating Kavya Bakery as a verified small-scale manufacturer.",
+    cert_btn_fssai: "View FSSAI State License",
+    cert_btn_udyam: "View Udyam Registration",
 
     // Footer
     footer_tagline: "Freshly baked every day. Premium quality breads, buns, and pizza bases for retail and wholesale customers in Sujangarh.",
@@ -265,6 +267,8 @@ export const translations = {
     cert_udyam_label: "उद्यम MSME पंजीकरण",
     cert_udyam_num: "UDYAM-RJ-11-0002141",
     cert_udyam_desc: "भारत सरकार के MSME मंत्रालय के अंतर्गत पंजीकृत — काव्या बेकरी को एक सत्यापित लघु उद्योग निर्माता के रूप में मान्यता देता है।",
+    cert_btn_fssai: "FSSAI राज्य लाइसेंस देखें",
+    cert_btn_udyam: "उद्यम पंजीकरण देखें",
 
     // Footer
     footer_tagline: "हर दिन ताज़ा बेक किया हुआ। सुजानगढ़ में खुदरा और थोक ग्राहकों के लिए उच्च गुणवत्ता वाले ब्रेड, बन और पिज़्ज़ा बेस।",

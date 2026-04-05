@@ -1,0 +1,41 @@
+Act as a Senior Full-Stack React Developer. I need you to build a fully functional, multi-page website for a manufacturing bakery named "Kavya Bakery" (काव्या बेकरी).
+
+Tech Stack: React (Vite), Tailwind CSS for styling, and React Router for navigation. Ensure the app is fully responsive and mobile-first.
+
+Global Design System:
+
+Colors: Off-white/soft cream background (bg-stone-50), rich chocolate brown text (text-amber-900), and warm gold/yellow for CTA buttons (bg-yellow-500 hover:bg-yellow-600).
+
+Layout: Include a persistent top Navbar (Logo on left, Home/Menu/Contact links in center, "Order Inquiry" button on right) and a persistent Footer.
+
+Footer Data (Must be exact): Address: Gopinath mandir ke piche, ward No. 38, bhojlai bass, Sujangarh, Churu (Raj.) - 331507 | Mobile: 9509055930 | UDYAM-RJ-11-0002141 | FSSAI: 12225028000768 | GSTIN: 08KDPPS7831P1Z6.
+
+Pages & Routing Requirements:
+
+1. Home Page (/):
+
+Hero: Headline "Freshly Baked Every Day | Wholesale & Retail", subheadline "Proudly serving Sujangarh with premium quality breads, buns, and pizza bases.", and a "View Full Menu" button linking to /menu.
+
+Certifications Section: Create a section titled "Certified Quality You Can Trust". Add two distinct, styled buttons side-by-side: "View FSSAI State License" and "View Udyam Registration". (Set the href for these buttons to /fssai.pdf and /udyam.pdf respectively—I will upload these files later).
+
+2. Menu Page (/menu):
+
+Create a Tailwind grid layout. Distinguish clearly between Retail and Wholesale prices.
+
+Data to inject:
+
+Breads & Pavs: Pav (Retail ₹30 | Wholesale ₹23), Vada Pav (Retail ₹30 | Wholesale ₹25), Burger Bun 4pc (Retail ₹30 | Wholesale ₹23), Burger Bun 6pc (Retail ₹30 | Wholesale ₹25).
+
+Sandwich Breads: Size 4x4 (Retail ₹45 | Wholesale ₹40), Size 5x5 (Retail ₹80 | Wholesale ₹70).
+
+Fresh Pizza Bases: 7 inch (Retail ₹25 | Wholesale ₹21), 8 inch (Retail ₹25 | Wholesale ₹22), 9 inch (Retail ₹30 | Wholesale ₹25), 10 inch (Retail ₹30 | Wholesale ₹25), 12 inch (Retail ₹40 | Wholesale ₹32).
+
+Add a "Request Bulk Order" button routing to /contact.
+
+3. Contact Page (/contact):
+
+A clean UI form (Name, Phone, Business Name, Order Details).
+
+Use React state to handle form submission. When submitted, replace the form with a success message: "Thank you! We have received your inquiry and will call you at 9509055930 shortly."
+
+Instructions for the Agent: Please set up the routing, create the page components, and apply all Tailwind styling now.
