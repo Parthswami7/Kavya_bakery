@@ -119,6 +119,16 @@ export const translations = {
     success_detail: "Our team will get in touch with you regarding your order details and pricing.",
     success_btn: "Submit Another Inquiry",
 
+    // Certifications section
+    cert_section_title: "Certified Quality You Can Trust",
+    cert_section_sub: "Kavya Bakery operates with full transparency and government compliance. Our production follows strict hygiene protocols, and we are proud to be recognised under national food safety and MSME standards.",
+    cert_fssai_label: "FSSAI State License",
+    cert_fssai_num: "License No: 12225028000768",
+    cert_fssai_desc: "Issued by the Food Safety and Standards Authority of India — guaranteeing safe, hygienic, and standards-compliant food production.",
+    cert_udyam_label: "Udyam MSME Registration",
+    cert_udyam_num: "UDYAM-RJ-11-0002141",
+    cert_udyam_desc: "Registered under the Ministry of MSME, Government of India — validating Kavya Bakery as a verified small-scale manufacturer.",
+
     // Footer
     footer_tagline: "Freshly baked every day. Premium quality breads, buns, and pizza bases for retail and wholesale customers in Sujangarh.",
     footer_address_title: "Address & Contact",
@@ -245,6 +255,16 @@ export const translations = {
     success_msg2: "पर जल्द ही कॉल करेंगे।",
     success_detail: "हमारी टीम आपके ऑर्डर विवरण और मूल्य के बारे में आपसे संपर्क करेगी।",
     success_btn: "एक और पूछताछ जमा करें",
+
+    // Certifications section
+    cert_section_title: "प्रमाणित गुणवत्ता जिस पर आप भरोसा कर सकते हैं",
+    cert_section_sub: "काव्या बेकरी पूर्ण पारदर्शिता और सरकारी मानकों के अनुपालन के साथ कार्य करती है। हमारा उत्पादन कड़े स्वच्छता प्रोटोकॉल का पालन करता है और हमें राष्ट्रीय खाद्य सुरक्षा एवं MSME मानकों के अंतर्गत मान्यता प्राप्त होने पर गर्व है।",
+    cert_fssai_label: "FSSAI राज्य लाइसेंस",
+    cert_fssai_num: "लाइसेंस नं: 12225028000768",
+    cert_fssai_desc: "भारतीय खाद्य सुरक्षा और मानक प्राधिकरण द्वारा जारी — सुरक्षित, स्वच्छ और मानक-अनुपालित खाद्य उत्पादन की गारंटी देता है।",
+    cert_udyam_label: "उद्यम MSME पंजीकरण",
+    cert_udyam_num: "UDYAM-RJ-11-0002141",
+    cert_udyam_desc: "भारत सरकार के MSME मंत्रालय के अंतर्गत पंजीकृत — काव्या बेकरी को एक सत्यापित लघु उद्योग निर्माता के रूप में मान्यता देता है।",
 
     // Footer
     footer_tagline: "हर दिन ताज़ा बेक किया हुआ। सुजानगढ़ में खुदरा और थोक ग्राहकों के लिए उच्च गुणवत्ता वाले ब्रेड, बन और पिज़्ज़ा बेस।",

@@ -1,0 +1,39 @@
+Act as a Senior Full-Stack Developer and UI/UX Expert. Your task is to build a fully functional, multi-page website for a real manufacturing bakery named "Kavya Bakery" (काव्या बेकरी). The site must be built using React with a proper routing system (like React Router) so that navigation links and buttons actively redirect the user to separate, functioning pages.
+
+Global Design System (Apply to all pages):
+
+Aesthetic: Clean, modern, and appetizing. Use ample whitespace and slightly rounded corners for cards.
+
+Colors: Off-white/soft cream background. Rich chocolate brown for primary text. Vibrant warm gold or yellow for Call-to-Action (CTA) buttons.
+
+Components: >   * Navbar: Persistent at the top. Logo/Name on left, links (Home, Menu, Contact) in center, and an "Order Inquiry" button on the right.
+
+Footer: Persistent at the bottom. Must clearly display: Address: Gopinath mandir ke piche, ward No. 38, bhojlai bass, Sujangarh, Churu (Raj.) - 331507 | Mobile: 9509055930 | UDYAM-RJ-11-0002141 | FSSAI: 12225028000768 | GSTIN: 08KDPPS7831P1Z6
+
+Pages & Routing Requirements (Must be fully implemented with provided data):
+
+1. Home Page (/):
+
+Hero Section: Headline "Freshly Baked Every Day | Wholesale & Retail", subheadline "Proudly serving Sujangarh with premium quality breads, buns, and pizza bases.", and a primary "View Full Menu" button (routes to /menu).
+
+Featured Section: Highlight 3 top categories with placeholder images.
+
+Certifications Section (NEW): Create a clean, professional section titled "Certified Quality You Can Trust". Create a two-column layout featuring two large, neatly framed image placeholders. Label the first placeholder "FSSAI State License" and the second "Udyam MSME Registration". Add a short text describing Kavya Bakery's commitment to hygiene and government standards.
+
+2. Menu Page (/menu):
+
+Organize into clean grid layouts with clear visual distinction between Retail Price and Wholesale Price.
+
+Breads & Pavs: Pav (Retail ₹30 | Wholesale ₹23), Vada Pav (Retail ₹30 | Wholesale ₹25), Burger Bun 4pc (Retail ₹30 | Wholesale ₹23), Burger Bun 6pc (Retail ₹30 | Wholesale ₹25).
+
+Sandwich Breads: Size 4x4 (Retail ₹45 | Wholesale ₹40), Size 5x5 (Retail ₹80 | Wholesale ₹70).
+
+Fresh Pizza Bases: 7 inch (Retail ₹25 | Wholesale ₹21), 8 inch (Retail ₹25 | Wholesale ₹22), 9 inch (Retail ₹30 | Wholesale ₹25), 10 inch (Retail ₹30 | Wholesale ₹25), 12 inch (Retail ₹40 | Wholesale ₹32).
+
+Functionality: Add a "Request Bulk Order" button under each category that routes to the /contact page.
+
+3. Contact & Order Page (/contact):
+
+A clean, functional inquiry form (Fields: Name, Phone Number, Business Name, Order Details, Submit Button).
+
+Functionality: When the user clicks "Submit", show a prominent success message (e.g., "Thank you! We have received your inquiry and will call you at 9509055930 shortly.") instead of refreshing the page.
