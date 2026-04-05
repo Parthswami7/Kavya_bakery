@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
+import logo from "@assets/image_1775378976719.png";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -10,9 +11,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center">
-                <span className="text-white font-bold text-xs">KB</span>
-              </div>
+              <img
+                src={logo}
+                alt="Kavya Bakery Logo"
+                className="h-9 w-9 rounded-lg object-cover"
+              />
               <div>
                 <div className="font-bold text-white text-sm">Kavya Bakery</div>
                 <div className="text-xs text-amber-400">काव्या बेकरी</div>

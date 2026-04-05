@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
+import logo from "@assets/image_1775378976719.png";
 
 export default function Navbar() {
   const [location] = useLocation();
@@ -18,9 +19,11 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center shadow-sm group-hover:bg-amber-600 transition-colors">
-              <span className="text-white font-bold text-sm">KB</span>
-            </div>
+            <img
+              src={logo}
+              alt="Kavya Bakery Logo"
+              className="h-10 w-10 rounded-lg object-cover shadow-sm"
+            />
             <div className="leading-tight">
               <div className="font-bold text-amber-900 text-base tracking-tight">Kavya Bakery</div>
               <div className="text-xs text-amber-600 hidden sm:block">काव्या बेकरी</div>
